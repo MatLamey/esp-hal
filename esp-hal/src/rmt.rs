@@ -2068,7 +2068,7 @@ impl Channel<'_, Async, Tx> {
 
     /// Start transmitting using an iterator over pulse codes.
     #[cfg_attr(place_rmt_driver_in_ram, ram)]
-    pub fn transmit_iter<'a, I: ExactSizeIterator<Item = PulseCode> + 'a>(
+    pub fn transmit_iter<'a, I: Iterator<Item = PulseCode> + 'a>(
         &mut self,
         data: &'a mut I,
     ) -> impl Future<Output = Result<(), Error>> + 'a {
